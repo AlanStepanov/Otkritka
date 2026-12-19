@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поправляйся</title>
+<meta name="claude:search" content="Небольшая спокойная открытка с пожеланием выздоровления из трёх экранов: детально нарисованный котик в пледе с градусником, пара тёплых слов и объяснение, почему пожелание написано, а не сказано лично. Нежный розово-персиковый фон со звёздочками, для телефона.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#ffe9ef;--bg2:#fff1e0;--g1:#ffd6e1;--g2:#ffe0c2;--card:#fffaf7;--ink:#8e4d5d;--soft:#a46476;--line:#ffd3dd;--shadow:rgba(216, 98, 128, 0.511);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#3a2430;--bg2:#3b2c2a;--g1:#4a2c3a;--g2:#4a3530;--card:#4a3039;--ink:#ffe6ec;--soft:#e8b4c3;--line:#6b4452;--shadow:rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg1:#3a2430;--bg2:#3b2c2a;--g1:#4a2c3a;--g2:#4a3530;--card:#4a3039;--ink:#ffe6ec;--soft:#e8b4c3;--line:#6b4452;--shadow:rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,var(--g1) 0,transparent 42%),radial-gradient(circle at 90% 92%,var(--g2) 0,transparent 46%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;display:flex;align-items:center;justify-content:center;overflow-x:hidden}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fl{position:absolute;bottom:-40px;animation:up linear forwards;opacity:.85}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.tw{position:absolute;animation:tw 2.5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+main{position:relative;width:100%;max-width:430px;padding:16px}
+.card{background:var(--card);border-radius:36px;padding:26px 24px 28px;box-shadow:0 14px 40px var(--shadow);border:3px solid var(--line);text-align:center;min-height:540px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:in .6s ease both}
+.card.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(20px) scale(.97)}}
+h1{font-size:24px;line-height:1.3;margin:0}
+p{margin:0;color:var(--soft);font-size:17px;line-height:1.55}
+.cat{width:220px;height:220px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.steam{animation:st 2.5s ease-in-out infinite}
+@keyframes st{50%{transform:translateY(-5px);opacity:.35}}
+button{font:inherit;font-weight:800;font-size:17px;color:#fff;border:0;border-radius:999px;padding:14px 30px;margin-top:6px;cursor:pointer;background:linear-gradient(135deg,#ff8fab,#ffb08a);box-shadow:0 6px 16px var(--shadow);transition:transform .2s}
+button:active{transform:scale(.96)}
+.dots{display:flex;gap:8px;margin-top:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.a{background:#ff8fab}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main>
+<section class="card on" id="s1">
+<div class="cat" data-cat="blanket"></div>
+<h1>Привет. Хочу пожелать тебе скорее поправиться.</h1>
+<p>Отдыхай, пей тёплое и не торопись.</p>
+<button data-go="s2">Дальше</button>
+<div class="dots"><i class="a"></i><i></i><i></i></div>
+</section>
+
+<section class="card" id="s2">
+<h1>Почему я пишу, а не говорю лично</h1>
+<p>В живом общении мне иногда бывает непросто подобрать слова. Так мне легче сказать то, что я действительно хочу сказать: мне небезразлично, как ты себя чувствуешь.</p>
+<button data-go="s3">Дальше</button>
+<div class="dots"><i></i><i class="a"></i><i></i></div>
+</section>
+
+<section class="card" id="s3">
+<div class="cat" data-cat="mug"></div>
+<h1>Выздоравливай скорее.</h1>
+<p>Береги себя. Без спешки: главное, чтобы ты хорошо себя чувствовала.</p>
+<div class="dots"><i></i><i></i><i class="a"></i></div>
+</section>
+</main>
+
+<script>
+var cid=0;
+function cat(k){
+  var p='c'+(cid++)+'-',D='#4a2c2c',sick=k==='blanket';
+  var s='<svg viewBox="0 0 240 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs>'
+  +'<radialGradient id="'+p+'f" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#ffe8d0"/><stop offset="1" stop-color="#f2bd94"/></radialGradient>'
+  +'<linearGradient id="'+p+'e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc8d0"/><stop offset="1" stop-color="#f08fa2"/></linearGradient>'
+  +'<linearGradient id="'+p+'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcbd8"/><stop offset="1" stop-color="#f2909f"/></linearGradient>'
+  +'<linearGradient id="'+p+'m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff1f0"/><stop offset="1" stop-color="#f6d8d6"/></linearGradient>'
+  +'<radialGradient id="'+p+'y" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#94604a"/><stop offset="1" stop-color="#3a2020"/></radialGradient>'
+  +'<filter id="'+p+'s" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
+  s+='<ellipse cx="120" cy="240" rx="78" ry="9" fill="#b98770" opacity=".3" filter="url(#'+p+'s)"/>';
+  if(!sick) s+='<path d="M176 236Q222 232 214 192Q210 172 192 178" stroke="#f2bd94" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M214 192Q210 174 194 178" stroke="#d99a72" stroke-width="15" fill="none" stroke-linecap="round" opacity=".5"/>';
+  s+='<path d="M58 250Q54 156 120 152Q186 156 182 250Z" fill="url(#'+p+'f)" stroke="#e3ab84" stroke-width="2"/>';
+  s+='<path d="M62 78Q52 40 68 20Q92 28 110 50Z" fill="url(#'+p+'f)" stroke="#e3ab84" stroke-width="2" stroke-linejoin="round"/><path d="M178 78Q188 40 172 20Q148 28 130 50Z" fill="url(#'+p+'f)" stroke="#e3ab84" stroke-width="2" stroke-linejoin="round"/>';
+  s+='<path d="M70 68Q66 46 72 33Q88 40 100 54Z" fill="url(#'+p+'e)"/><path d="M170 68Q174 46 168 33Q152 40 140 54Z" fill="url(#'+p+'e)"/>';
+  s+='<path d="M72 36l-2-8M68 40l-6-6" stroke="#fff" opacity=".0"/>';
+  s+='<path d="M54 98L40 108L56 114Z M186 98L200 108L184 114Z" fill="#f6cba6"/>';
+  s+='<ellipse cx="120" cy="100" rx="68" ry="58" fill="url(#'+p+'f)" stroke="#e3ab84" stroke-width="2"/>';
+  s+='<path d="M120 46V62M107 49L110 63M133 49L130 63" stroke="#dc9c68" stroke-width="4" stroke-linecap="round" opacity=".65"/>';
+  s+='<path d="M56 96Q62 92 68 94M56 104Q62 102 68 104M184 96Q178 92 172 94M184 104Q178 102 172 104" stroke="#dc9c68" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/>';
+  s+='<ellipse cx="78" cy="118" rx="11" ry="7" fill="#ff8fa3" opacity=".4"/><ellipse cx="162" cy="118" rx="11" ry="7" fill="#ff8fa3" opacity=".4"/>';
+  if(sick){
+    s+='<ellipse cx="96" cy="101" rx="9" ry="10" fill="url(#'+p+'y)"/><ellipse cx="144" cy="101" rx="9" ry="10" fill="url(#'+p+'y)"/>';
+    s+='<circle cx="99" cy="98" r="3.4" fill="#fff"/><circle cx="147" cy="98" r="3.4" fill="#fff"/><circle cx="93" cy="105" r="1.6" fill="#fff" opacity=".8"/><circle cx="141" cy="105" r="1.6" fill="#fff" opacity=".8"/>';
+    s+='<path d="M84 88H108V97Q96 102 84 97Z M132 88H156V97Q144 102 132 97Z" fill="#f6ceaa"/><path d="M85 97Q96 102 107 97M133 97Q144 102 155 97" stroke="'+D+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    s+='<path d="M86 84Q95 80 106 84M134 84Q145 80 154 84" stroke="#dc9c68" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>';
+  } else {
+    s+='<path d="M85 104Q96 91 107 104M133 104Q144 91 155 104" stroke="'+D+'" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  }
+  s+='<ellipse cx="110" cy="124" rx="12" ry="9" fill="#fff4e8"/><ellipse cx="130" cy="124" rx="12" ry="9" fill="#fff4e8"/>';
+  s+='<path d="M112 112Q120 108 128 112Q125 121 120 122Q115 121 112 112Z" fill="#ec8c9a"/><path d="M116 114Q118 112 121 113" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7" stroke-linecap="round"/>';
+  s+='<path d="M120 122V127M120 127Q116 133 109 129M120 127Q124 133 131 129" stroke="'+D+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  s+='<path d="M84 122Q62 114 40 118M84 128Q62 130 42 138M156 122Q178 114 200 118M156 128Q178 130 198 138" stroke="#b58a74" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>';
+  if(sick){
+    s+='<g transform="rotate(16 126 134)"><rect x="126" y="130" width="56" height="9" rx="4.5" fill="#fff" fill-opacity=".92" stroke="#dcbfc0" stroke-width="1.5"/><rect x="128" y="132.5" width="30" height="4" rx="2" fill="#ff6b6b"/><circle cx="125" cy="134.5" r="6" fill="#ff6b6b" stroke="#dcbfc0" stroke-width="1.5"/><path d="M164 130v4M170 130v3M176 130v4" stroke="#c9a9aa" stroke-width="1.3"/></g>';
+    s+='<path d="M24 250Q22 160 66 148Q92 160 120 152Q148 160 174 148Q218 160 216 250Z" fill="url(#'+p+'b)"/>';
+    s+='<path d="M24 196Q120 176 216 196" stroke="#fff" stroke-width="6" fill="none" opacity=".45" stroke-linecap="round"/><path d="M26 222Q120 204 214 222" stroke="#fff" stroke-width="3" stroke-dasharray="3 9" fill="none" opacity=".7" stroke-linecap="round"/>';
+    s+='<g fill="#fff" opacity=".4"><circle cx="64" cy="176" r="4"/><circle cx="104" cy="186" r="4"/><circle cx="148" cy="180" r="4"/><circle cx="184" cy="172" r="4"/><circle cx="84" cy="212" r="4"/><circle cx="130" cy="218" r="4"/><circle cx="172" cy="210" r="4"/></g>';
+    s+='<path d="M66 148Q92 160 120 152" stroke="#e57b8d" stroke-width="2" fill="none" opacity=".6"/>';
+    s+='<g fill="url(#'+p+'f)" stroke="#e3ab84" stroke-width="2"><ellipse cx="86" cy="158" rx="15" ry="11"/><ellipse cx="154" cy="158" rx="15" ry="11"/></g><path d="M80 153v7M87 152v8M93 153v7M147 153v7M153 152v8M160 153v7" stroke="#d99a72" stroke-width="1.8" stroke-linecap="round"/>';
+  } else {
+    s+='<rect x="90" y="186" width="60" height="50" rx="14" fill="url(#'+p+'m)"/><rect x="90" y="206" width="60" height="9" fill="#ffc6d2" opacity=".9"/>';
+    s+='<path d="M150 198Q176 198 172 218Q170 230 150 228" stroke="#fff1f0" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    s+='<ellipse cx="120" cy="187" rx="30" ry="7.5" fill="#fff"/><ellipse cx="120" cy="188" rx="25" ry="5.5" fill="#d89868"/><ellipse cx="116" cy="187" rx="10" ry="2" fill="#f0bf94" opacity=".8"/>';
+    s+='<g class="steam" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"><path d="M104 176Q97 168 104 160Q110 153 104 146"/><path d="M128 176Q121 168 128 160Q134 153 128 146"/></g>';
+    s+='<g fill="url(#'+p+'f)" stroke="#e3ab84" stroke-width="2"><ellipse cx="92" cy="206" rx="14" ry="12"/><ellipse cx="148" cy="206" rx="14" ry="12"/></g><path d="M86 202v8M93 201v10M99 203v7M141 203v7M147 201v10M154 202v8" stroke="#d99a72" stroke-width="1.8" stroke-linecap="round"/>';
+  }
+  return s+'</svg>';
+}
+document.querySelectorAll('[data-cat]').forEach(function(e){e.innerHTML=cat(e.dataset.cat)});
+
+var bg=document.getElementById('bg'),ic=['✨','⭐','🐾','✨'];
+for(var i=0;i<16;i++){var t=document.createElement('div');t.className='tw';t.textContent=['✨','⭐','·'][i%3];t.style.cssText='left:'+Math.random()*95+'%;top:'+Math.random()*95+'%;font-size:'+(12+Math.random()*12)+'px;animation-delay:'+Math.random()*2.5+'s';bg.appendChild(t)}
+function fl(){var h=document.createElement('div');h.className='fl';h.textContent=ic[Math.floor(Math.random()*ic.length)];h.style.cssText='left:'+Math.random()*95+'%;font-size:'+(14+Math.random()*16)+'px;animation-duration:'+(6+Math.random()*5)+'s';bg.appendChild(h);setTimeout(function(){h.remove()},11500)}
+setInterval(fl,1100);
+
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.card').forEach(function(c){c.classList.remove('on')});
+  document.getElementById(b.dataset.go).classList.add('on');window.scrollTo(0,0)}});
+</script>
+</body>
+</html>
